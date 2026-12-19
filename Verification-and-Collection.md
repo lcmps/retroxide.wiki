@@ -24,6 +24,8 @@ The DAT's tags are kept as flags: `bad`, `unlicensed`, `aftermarket`, `pirate`, 
 
 A ROM still named after its file takes the name of the DAT game it matches. If its own platform's DAT doesn't know the file but exactly one other platform's does, the ROM moves there. That is how an `.iso` finds its way to the right console. ROMs you edited, or that were named by a metadata fetch, are left alone.
 
+If no DAT knows a disc's hashes, its serial is used instead, for PlayStation, PlayStation 2, PSP, Saturn and Mega-CD. The ROM moves to the serial's platform and takes the name libretro's DAT lists for it. Its status stays `unknown`, because the dump itself is still not a known one. With an uploaded DAT that lists no serials, only the platform is set.
+
 To rename one yourself, press **Use the DAT name** on its page, or use **Use DAT names** in a [[bulk action|Library]].
 
 ## Checking again

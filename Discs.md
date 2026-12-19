@@ -21,6 +21,12 @@ Tick *Compress discs to CHD* when uploading, or press **Compress to CHD** on the
 
 GD-ROM discs are not compressed, but GD-ROM CHDs can be uploaded, read and downloaded.
 
+### Recompressing a CHD
+
+Some CHDs are made with faster but weaker compression (zstd, deflate, or none). Their ROM's page offers **Recompress CHD**, which makes them smaller without changing the game. The new file replaces the old one only if it is smaller and every track still matches.
+
+It is never done on its own or by the bulk action, because slow devices may take longer to read the smaller file. GD-ROM CHDs can't be recompressed.
+
 ### CD or DVD?
 
 ISO images become the kind of CHD emulators expect:
@@ -33,6 +39,16 @@ ISO images become the kind of CHD emulators expect:
 | Others | as for PlayStation 2 |
 
 An ISO labelled PlayStation that has UDF or is too large for a CD is also treated as for PlayStation 2, as a new `.iso` is labelled PlayStation until it is identified.
+
+## Damaged CHDs
+
+A CHD stores a hash of its own content. Retroxide checks it when you upload the file, and the ROM's page warns you if the CHD is damaged or doesn't match. The upload is kept either way.
+
+CHDs stored before this check existed are checked in the background when you fetch their metadata. The whole file is read, so a large library takes a while.
+
+## Serials
+
+Retroxide reads the product code, such as `SLUS-20312`, from PlayStation, PlayStation 2, PSP, Saturn and Mega-CD discs. It is shown on the ROM's page and helps to [[identify the disc|Verification-and-Collection]].
 
 ## Downloading
 

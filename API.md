@@ -9,7 +9,7 @@ Lists are paged: pass `limit`, then the `next_cursor` you get back as `cursor`. 
 | `POST /session` | sign in |
 | `POST /session/refresh` | renew the access token |
 | `DELETE /session` | sign out everywhere |
-| `GET`, `PATCH /me` | your profile |
+| `GET`, `PATCH /me` | your profile, and the server's release as `server_version` |
 | `GET /bootstrap` | setup state, appearance and profile in one request |
 | `GET`, `POST /client`, `DELETE /client/{id}` | API clients |
 
@@ -48,13 +48,13 @@ Image URLs carry a signed `token`, so they work in plain `<img>` tags until the 
 
 | Endpoint | Purpose |
 |---|---|
-| `POST /rom/{id}/compress` | compress to CHD; `disc=N` picks one |
+| `POST /rom/{id}/compress` | compress to CHD, or recompress a CHD whose `can_recompress` is true; `disc=N` picks one |
 | `POST /rom/{id}/merge` | merge another title into this one |
 | `POST /rom/{id}/discs/{n}/split` | make a disc its own title |
 | `PUT /rom/{id}/discs/order` | reorder |
 | `DELETE /rom/{id}/discs/{n}?rom_file_id=` | remove a disc |
 
-While a disc compresses, its ROM's details carry `disc.compression_percent`.
+While a disc compresses, its ROM's details carry `disc.compression_percent`. Each entry of `discs` may carry a `serial`, and for a CHD a `chd_check`: `ok`, `mismatch`, `damaged` or `unavailable`.
 
 ## Uploads
 
@@ -120,7 +120,8 @@ The first three take `region` and `include`, a comma-separated list of flags; th
 |---|---|
 | `/users`, `/users/{id}`, `/users/{id}/sessions` | accounts |
 | `GET`, `PATCH /settings` | server settings |
-| `GET /jobs`, `GET /jobs/summary` | background work |
+| `GET /jobs?kind=&state=` | background work; both are required. `kind` is `identify`, `scrape`, `compress` or `other`; `state` is `queued`, `running` or `failed` |
+| `GET /jobs/summary` | how many jobs of each kind and state |
 | `POST /jobs/{id}/retry`, `POST /jobs/{id}/cancel`, `DELETE /jobs/{id}` | one job |
 | `POST /jobs/failed/retry`, `DELETE /jobs/failed` | every failure of a kind |
 | `GET /audit`, `GET /audit/export.csv` | audit log; filter by `action` (or a group, such as `rom.`), `actor`, `target_type`, `target_id`, `from`, `to` |
