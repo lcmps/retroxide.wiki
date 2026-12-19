@@ -27,6 +27,12 @@ Some CHDs are made with faster but weaker compression (zstd, deflate, or none). 
 
 It is never done on its own or by the bulk action, because slow devices may take longer to read the smaller file. GD-ROM CHDs can't be recompressed.
 
+### Correcting a CHD's hash
+
+A CHD stores the hash of its own content. When the two differ, the ROM's page says so and offers **Correct the hash**. This writes the right hash into the file; the disc itself is not changed. It is safe when the disc is verified against its DAT. Otherwise the disc may have been altered before it was compressed, which correcting the hash can't undo.
+
+A CHD reported as damaged can't be read whole and can't be corrected. Replace it with a good copy.
+
 ### CD or DVD?
 
 ISO images become the kind of CHD emulators expect:

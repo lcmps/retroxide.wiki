@@ -49,12 +49,13 @@ Image URLs carry a signed `token`, so they work in plain `<img>` tags until the 
 | Endpoint | Purpose |
 |---|---|
 | `POST /rom/{id}/compress` | compress to CHD, or recompress a CHD whose `can_recompress` is true; `disc=N` picks one |
+| `POST /rom/{id}/repair` | correct the hashes stored in a CHD whose `chd_check` is `mismatch`; `disc=N` is required for a title of several discs |
 | `POST /rom/{id}/merge` | merge another title into this one |
 | `POST /rom/{id}/discs/{n}/split` | make a disc its own title |
 | `PUT /rom/{id}/discs/order` | reorder |
 | `DELETE /rom/{id}/discs/{n}?rom_file_id=` | remove a disc |
 
-While a disc compresses, its ROM's details carry `disc.compression_percent`. Each entry of `discs` may carry a `serial`, and for a CHD a `chd_check`: `ok`, `mismatch`, `damaged` or `unavailable`.
+While a disc compresses, its ROM's details carry `disc.compression_percent`. Each entry of `discs` may carry a `serial`, and for a CHD a `chd_check`: `ok`, `mismatch`, `repairing`, `damaged` or `unavailable`.
 
 ## Uploads
 
