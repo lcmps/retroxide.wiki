@@ -16,7 +16,7 @@ On SQLite, search matches any part of a title or platform. On MySQL it matches t
 | ! | some of a disc's tracks don't match |
 | ? | not in the DAT |
 
-Turn them off with **Verification badges on covers** on the Profile & settings page.
+Turn them off with **Verification badges on covers** under **Profile & settings → Preferences**.
 
 ## Bulk actions
 
@@ -25,8 +25,8 @@ Press **Select**, then click covers. Shift-click picks a range, and **Select all
 | Action | What it does |
 |---|---|
 | **Download zip** | one zip with a folder per platform, sent as it is built |
-| **Add to library…** | adds the ROMs to a library you pick |
-| **Remove from this library** | in a library's view; the ROMs stay in the catalog |
+| **Add to shelf…** | puts the ROMs on a shelf you pick |
+| **Remove from this shelf** | in a shelf's view; the ROMs stay in your library |
 | **Fetch metadata** | fills in missing details and artwork, in the background |
 | **Use DAT names** | renames verified ROMs after the game they matched, keeping any region or version you set |
 | **Compress** | compresses every disc that can be; see [[Discs]] |
@@ -36,6 +36,6 @@ Each action first shows what it covers, then how many ROMs it was done for and w
 
 In a zip, entries with the same name are numbered, and ROMs that disappeared are listed in `SKIPPED.txt`.
 
-## Your libraries
+## Your shelves
 
-A library is your own set of ROMs, such as favourites or what to play next. A ROM can be in several. Create, rename and delete them on the **Libraries** page; deleting one keeps its ROMs. Only you and administrators can see your libraries.
+A shelf is your own set of ROMs, such as favourites or what to play next. A ROM can be on several. Create, rename and delete them on the **Shelves** page; deleting one keeps its ROMs. Only you and administrators can see your shelves.

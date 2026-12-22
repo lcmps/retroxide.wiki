@@ -23,7 +23,7 @@ Every storage is checked once a minute, all at the same time. A share whose serv
 
 ## Discs stored twice
 
-A disc may be stored in two files: an ISO next to its CHD, or two copies uploaded before discs were recognised by their tracks. When there are any, the page lists them with the space they take. **Merge** keeps the CHD that passed its check, or else the smaller file, and deletes the other. Every ROM keeps its own title, owner and libraries, and still downloads in every format. Nothing is merged until you press the button, and a ROM that uses both copies as two of its discs is left alone.
+A disc may be stored in two files: an ISO next to its CHD, or two copies uploaded before discs were recognised by their tracks. When there are any, the page lists them with the space they take. **Merge** keeps the CHD that passed its check, or else the smaller file, and deletes the other. Every ROM keeps its own title, owner and shelves, and still downloads in every format. Nothing is merged until you press the button, and a ROM that uses both copies as two of its discs is left alone.
 
 ## Removing a storage
 

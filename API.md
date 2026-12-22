@@ -45,7 +45,7 @@ API client tokens are refused by the bulk and DAT endpoints.
 | Parameter | Values |
 |---|---|
 | `q` | search text |
-| `platform`, `library` | a platform key, a library ID |
+| `platform`, `library` | a platform key, a shelf ID |
 | `verification` | a status, `pending` or `flagged` |
 | `sort` | `title`, `release`, `publisher`, `genre` |
 | `order` | `asc`, `desc` |
@@ -93,19 +93,21 @@ For a disc of several files, start a session with `"part": true` for each track;
 | `POST /rom/bulk/download-token` | a token for a zip, valid for 10 minutes |
 | `POST /rom/bulk/download` | a form with `token` and `selection` (as JSON) |
 
-`action` is `delete`, `compress`, `rescrape`, `dat_name`, `library_add` or `library_remove`; the last two need a `library_id`. `selection` is one of:
+`action` is `delete`, `compress`, `rescrape`, `dat_name`, `library_add` or `library_remove`; the last two put ROMs on or take them off a shelf, named by `library_id`. `selection` is one of:
 
 ```json
 {"rom_ids": ["…"]}
 {"filter": {"search": "…", "platform": "…", "library": "…"}, "exclude": ["…"]}
 ```
 
-## Libraries
+## Shelves
+
+The API calls shelves libraries.
 
 | Endpoint | Purpose |
 |---|---|
 | `GET`, `POST /library` | list, or create with `name` |
-| `GET`, `PATCH`, `DELETE /library/{id}` | one library |
+| `GET`, `PATCH`, `DELETE /library/{id}` | one shelf |
 | `POST /library/{id}/item` | add a `rom_id` |
 | `DELETE /library/{id}/item/{rom_id}` | remove a ROM |
 

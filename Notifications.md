@@ -1,4 +1,4 @@
-Administrators can have Retroxide report what it does, under **Notifications** on the Profile & settings page. Each webhook has a name, a format, an address and the events it wants. **Send test** tries it at once.
+Administrators can have Retroxide report what it does, under **Profile & settings → Notifications**. Each webhook has a name, a format, an address and the events it wants. **Send test** tries it at once.
 
 | Format | Address |
 |---|---|

@@ -11,7 +11,7 @@ New here? Start with [[Installation]].
 
 ## Using it
 
-- [[Library]]: search, sort, bulk actions, your own libraries
+- [[Library]]: search, sort, bulk actions, your own shelves
 - [[Uploads]]: large files, resuming, metadata
 - [[Discs]]: CHD, CUE/BIN, GDI, ISO, compression, multi-disc titles
 - [[Verification and Collection]]: DATs, statuses, missing games

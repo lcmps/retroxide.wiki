@@ -1,6 +1,6 @@
 Settings come from environment variables or from the file named by `RETROXIDE_CONFIG_FILE`. Environment variables win.
 
-Administrators can edit many of them on the **Profile & settings** page. Edits are saved to the file and apply after a restart, except the font and theme, which apply at once. Settings that come from the environment are read-only there.
+Administrators can edit many of them under **Profile & settings → Settings**. Edits are saved to the file and apply after a restart, except the font and theme, which apply at once. Settings that come from the environment are read-only there.
 
 ## Server
 
