@@ -13,6 +13,8 @@ The folder must be empty, writable, and on a different disk from the other stora
 
 While a storage is offline, its files can't be downloaded and new files go elsewhere. Everything else keeps working.
 
+Every storage is checked once a minute, all at the same time. A share whose server is down can stop answering instead of failing; if its check takes longer than 15 seconds, it shows as offline because it **stopped answering**, and the other storage is checked as usual.
+
 ## How space is used
 
 - New files go to the first storage in the list with room. Reorder them with the arrows.

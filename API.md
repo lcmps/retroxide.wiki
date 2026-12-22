@@ -153,7 +153,7 @@ Files on an offline storage answer `503 storage_offline`.
 
 | Endpoint | Purpose |
 |---|---|
-| `GET`, `POST /webhooks` | list or add |
+| `GET`, `POST /webhooks` | list or add; the list also gives `events`, what a webhook can be sent and which a new one gets |
 | `PATCH`, `DELETE /webhooks/{id}` | change or remove |
 | `POST /webhooks/{id}/rotate-secret`, `/test` | new signing secret, or a test |
 | `GET /webhooks/{id}/deliveries` | recent deliveries |
