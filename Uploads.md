@@ -32,6 +32,17 @@ None of these sources need an account or a key:
 
 A cover is taken from the first source that has one, in that order. The other databases are only reached when Hasheous recognises the game, so a file no one has the hash of gets none of them.
 
+Hasheous also gives the languages the game can be played in and links to its pages elsewhere: IGDB, MobyGames, Wikipedia, RetroAchievements, TheGamesDB, ScreenScraper, LaunchBox and Giant Bomb, plus its manual on Vimm's Lair when there is one. The ROM's page shows the languages with the other details, and the links under **More about this game**.
+
+## The ROM's page
+
+Besides what the databases give, the page shows:
+
+- **Identified by**: what named the game (Hasheous, the libretro database, a DAT file, the file name, or *Edited by hand* once someone saved changes);
+- **Added**: when the ROM was added. For ROMs added before Retroxide recorded this, it is the date of the earliest audit event about them, and it is left out when the audit log no longer has one;
+- **Added by**: who uploaded it, shown only when someone else is looking, such as an administrator;
+- **On your shelves**: the shelves of yours it is on, each linking to the shelf.
+
 ## Covers
 
 Covers are kept at full size, with a small copy for the library grid.
