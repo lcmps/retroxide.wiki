@@ -21,4 +21,4 @@ Role changes apply on the user's next request. Deleting a user moves their ROMs,
 
 ## Server settings
 
-Administrators can edit the upload, session, network and worker settings on the same page. See [[Configuration]].
+Administrators can edit most server settings on the same page: appearance, uploads, sessions, workers, the network, storage warnings, metrics and how long the audit log is kept. See [[Configuration]].

@@ -17,9 +17,11 @@ Vite proxies `/api` and `/health` to `http://127.0.0.1:3000`; set `VITE_API_PROX
 | `make build` | frontend, then `bin/retroxide` |
 | `make backend-build` | the binary without rebuilding the frontend |
 | `make release` | binaries for Linux, macOS and Windows |
-| `make check` | Go tests, race detector (needs a C compiler) and vet |
+| `make test`, `make race`, `make vet` | Go tests, the race detector (needs a C compiler), and vet with a `gofmt` check |
+| `make check` | all three |
 | `make check-all` | the same, plus frontend tests, type check and build |
-| `make integration-mysql` | database tests against `RETROXIDE_TEST_MYSQL_URL` |
+| `make integration-mysql` | database tests against `RETROXIDE_TEST_MYSQL_URL`; set `RETROXIDE_TEST_MYSQL_UPGRADE_URL` to an empty database to test upgrading too |
+| `make types` | regenerate `frontend/src/lib/api/generated.ts` from the Go types |
 | `make bench` | benchmarks |
 | `make docker-build` | the Docker image |
 
@@ -51,4 +53,8 @@ Vite proxies `/api` and `/health` to `http://127.0.0.1:3000`; set `VITE_API_PROX
 
 ## Frontend text
 
-Text uses `t('key', 'English')`. Add each key to both `interface/http/i18n/en.json` and `pt-BR.json`.
+Text uses `t('key', 'English')`. Add each key to both `interface/http/i18n/en.json` and `pt-BR.json`. The Go tests fail if a key is missing from either catalog, if its English differs from the frontend's, or if a catalog keeps a key the frontend no longer uses.
+
+## API types
+
+The frontend's API types are generated from the Go types by `scripts/tsgen`. After changing a type the frontend uses, run `make types`; `scripts/tsgen/roots.go` lists the types and constants it starts from.

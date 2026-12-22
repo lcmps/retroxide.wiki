@@ -33,10 +33,15 @@ The main storage can be emptied but not removed.
 
 ## Maintenance
 
-Every six hours the server:
+A minute after it starts, and then every six hours, the server:
 
+- reads the tracks of discs stored before discs were recognised
+- ends uploads left idle for 24 hours, freeing the space kept for them
 - removes stored files nothing refers to any more
 - makes missing cover thumbnails
+- records the day's storage use, for the 90-day trend
 - looks for newer DATs and checks files never checked before
+- moves ROMs stored under another name for a known platform onto it
+- refreshes the list of known BIOS files, at most once a day
 - removes expired audit events and delivery history
 - refreshes SQLite's query statistics

@@ -20,7 +20,7 @@ Administrators can edit many of them on the **Profile & settings** page. Edits a
 |---|---|---|
 | `RETROXIDE_DB_DRIVER` | `sqlite` | `sqlite` or `mysql` |
 | `RETROXIDE_SQLITE_PATH` | `./retroxide.sqlite3` | SQLite file |
-| `RETROXIDE_MYSQL_URL` | local server | such as `mysql://user:password@host:3306/retroxide` |
+| `RETROXIDE_MYSQL_URL` | `mysql://root:root@127.0.0.1:3306/retroxide` | such as `mysql://user:password@host:3306/retroxide` |
 | `RETROXIDE_STORAGE_ROOT` | `./storage` | main ROM storage; see [[Storage]] |
 | `RETROXIDE_LOW_SPACE_WARNING` | `10GB` | warn when less is free; `0` turns it off |
 

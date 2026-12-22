@@ -7,6 +7,7 @@ Background work, split into **Queued**, **Running** and **Failed**:
 - **Identify**: turning uploads into ROMs
 - **Metadata**: fetching titles and artwork
 - **Compression**: compressing discs to CHD
+- **Other**: queued work of a kind this version doesn't name, such as work left by another version
 
 You can:
 

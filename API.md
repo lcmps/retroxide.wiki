@@ -1,5 +1,15 @@
 Everything is under `/api/v1`. Send `Authorization: Bearer <token>` with a token from `POST /session`.
 
+A few endpoints need no token:
+
+| Endpoint | Purpose |
+|---|---|
+| `GET /health` | `ok` while the server is up; at the root, not under `/api/v1` |
+| `GET /setup` | whether the first-run setup still has to be done |
+| `GET /appearance` | the default font and theme, for the sign-in page |
+| `GET /i18n/{locale}` | the web app's text, such as `en` or `pt-BR` |
+| `GET /download?token=` | a download through a signed link, from `POST /rom/{id}/download-link` or `POST /bios/{id}/download-link` |
+
 Lists are paged: pass `limit`, then the `next_cursor` you get back as `cursor`. Errors carry a `code` and a message.
 
 ## Session and account
@@ -23,11 +33,11 @@ API client tokens are refused by the bulk and DAT endpoints.
 | `GET`, `PATCH`, `DELETE /rom/{id}` | one ROM |
 | `POST /rom/{id}/scrape` | check against the DAT and fetch metadata |
 | `GET /rom/{id}/download` | download; `format=chd\|tracks\|iso\|file\|all`, `disc=N` |
-| `POST /rom/{id}/download-link` | a signed link to download with |
+| `POST /rom/{id}/download-link` | a signed link to download with, valid for a minute: `url`, `filename`, `expires_in` |
 | `GET`, `POST /rom/{id}/cover`, `GET /rom/{id}/cover/thumb` | cover |
 | `GET /rom/{id}/media/{kind}` | `title_screen` or `screenshot` |
 | `POST /rom/{id}/share` | create a share link |
-| `GET`, `POST /share/{token}` | preview or redeem one |
+| `GET`, `POST /share/{token}`, `GET /share/{token}/cover` | preview or redeem one, and its cover |
 | `GET /platforms`, `GET /platforms/catalog` | platforms in use, and all known ones |
 
 `GET /rom` takes these query parameters:

@@ -68,7 +68,7 @@ Reading a compressed disc uses up to 4 CPU cores per download.
 
 ## Games on several discs
 
-Discs of one game are grouped when you upload them, from names such as `(Disc 2)`, `(CD 2)`, `Disc 2 of 3` or `Game_disc2`. Everything else in the name must match, so regions and revisions stay separate. A file claiming a disc number the title already has becomes its own title.
+Discs of one game are grouped when you upload them, from names such as `(Disc 2)`, `(CD 2)`, `(Disc 2 of 3)`, `Game - Disc 2` or `Game_disc2`. Everything else in the name must match, so regions and revisions stay separate. A file claiming a disc number the title already has becomes its own title.
 
 To fix a grouping, use edit mode on the ROM's page: merge titles, split a disc off, reorder discs or remove one.
 
