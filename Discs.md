@@ -8,13 +8,13 @@ Retroxide understands CD, GD-ROM and DVD images track by track. Disc databases l
 | CUE/BIN or GDI | select the sheet **together with** its track files; missing tracks are reported before anything is sent |
 | An ISO | upload it |
 
-A CHD and a CUE/BIN set of the same disc count as one, so uploading it again is refused. CHDs must be version 5 and not depend on a parent; convert older ones with `chdman copy`.
+A CHD, a CUE/BIN set and an ISO of the same disc count as one, so uploading it again is refused. The one exception saves space: a CHD of a disc kept as CUE/BIN or ISO takes their place, if it passes its own check and is smaller. The disc keeps its ROMs and still downloads in every format, byte for byte. CHDs must be version 5 and not depend on a parent; convert older ones with `chdman copy`.
 
 ## Compressing to CHD
 
 Tick *Compress discs to CHD* when uploading, or press **Compress to CHD** on the ROM's page. Nothing has to be installed: it uses [chdman-go](https://github.com/lcmps/chdman-go).
 
-- The originals are replaced only after the CHD has been read back and every track's hash matches.
+- The originals are replaced only after the CHD has been read back and every track's hash matches, and their space is freed straight away.
 - The disc still downloads exactly as you uploaded it.
 - Discs are compressed one at a time, in the background, leaving one CPU core free.
 - It needs a few hundred MB of memory. Leave room for that under a container memory limit.

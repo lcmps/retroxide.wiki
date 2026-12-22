@@ -19,6 +19,10 @@ While a storage is offline, its files can't be downloaded and new files go elsew
 - Each storage keeps 10 GB free unless you change it. The main one also keeps 256 MB for the system.
 - The page shows what fills each storage, the 90-day trend, and the ten largest platforms.
 
+## Discs stored twice
+
+A disc may be stored in two files: an ISO next to its CHD, or two copies uploaded before discs were recognised by their tracks. When there are any, the page lists them with the space they take. **Merge** keeps the CHD that passed its check, or else the smaller file, and deletes the other. Every ROM keeps its own title, owner and libraries, and still downloads in every format. Nothing is merged until you press the button, and a ROM that uses both copies as two of its discs is left alone.
+
 ## Removing a storage
 
 **Empty** moves every file to the other storage, checking each copy before deleting the original. It waits if the others run out of room. Once empty, the storage can be removed; its folder is left in place, and adding it again brings it back.

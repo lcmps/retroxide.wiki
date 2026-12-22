@@ -115,6 +115,20 @@ The first three take `region` and `include`, a comma-separated list of flags; th
 
 `GET /bios`, and `GET`, `PATCH`, `DELETE /bios/{id}`, `GET /bios/{id}/download`, `POST /bios/{id}/download-link`.
 
+## Live updates
+
+`GET /events?topics=` is a [Server-Sent Events](https://developer.mozilla.org/docs/Web/API/Server-sent_events) stream that says when something changed, so a client reads it again instead of polling. `topics` is a comma-separated list:
+
+| Topic | Changes when |
+|---|---|
+| `jobs` | background work is queued, starts, finishes, is retried or fails, and as a compression moves along (administrators) |
+| `storage` | a volume being drained moves along (administrators) |
+| `dats` | a DAT starts or finishes importing (administrators) |
+| `file:{rom_file_id}` | a ROM file's compression, CHD correction or check moves along |
+| `upload:{upload_id}` | an upload is processed |
+
+The stream sends `event: ready` first, then `event: change` with `data: {"topics": [...]}` naming what changed since the last one, at most four times a second. A notice carries no data: read it through the endpoints above. A comment every 25 seconds keeps the stream open; it ends when the token expires or the session is signed out, so reconnect with a fresh token and read again what you show.
+
 ## Administration
 
 | Endpoint | Purpose |
@@ -125,10 +139,11 @@ The first three take `region` and `include`, a comma-separated list of flags; th
 | `GET /jobs/summary` | how many jobs of each kind and state |
 | `POST /jobs/{id}/retry`, `POST /jobs/{id}/cancel`, `DELETE /jobs/{id}` | one job |
 | `POST /jobs/failed/retry`, `DELETE /jobs/failed` | every failure of a kind |
-| `GET /audit`, `GET /audit/export.csv` | audit log; filter by `action` (or a group, such as `rom.`), `actor`, `target_type`, `target_id`, `from`, `to` |
+| `GET /audit`, `GET /audit/export.csv` | audit log; filter by `action` (or a group, such as `rom.`), `actor`, `target_type`, `target_id`, `from`, `to`; plain days are read in the IANA time zone given as `tz` (UTC without one) |
 | `GET /storage`, `GET /storage/history` | storage use |
 | `POST /storage/volumes`, `PATCH`, `DELETE /storage/volumes/{id}` | add, change or remove a storage |
 | `POST /storage/volumes/{id}/drain`, `/undrain` | empty one, or stop |
+| `GET /storage/duplicates`, `POST /storage/duplicates/merge` | discs stored twice, and keeping one copy of each |
 
 Files on an offline storage answer `503 storage_offline`.
 

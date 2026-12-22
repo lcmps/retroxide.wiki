@@ -17,6 +17,8 @@ Identifying can't be cancelled, as it is part of the upload.
 
 A failed compression keeps its reason, also shown on the ROM's page.
 
+The page updates as the work moves along, without reloading: the server tells it what changed (see [API](API#live-updates)).
+
 ## Audit log
 
 Who did what, from which address, and when:
@@ -29,6 +31,6 @@ Who did what, from which address, and when:
 
 Downloads are not recorded. Passwords, tokens and setting values never are; a failed sign-in keeps only the name that was tried.
 
-Filter by action, account or date, and export the result as CSV (up to 50,000 events). Events keep the names they had at the time, so they still read correctly after an account or ROM is deleted.
+Filter by action, account or dates, and export the result as CSV (up to 50,000 events). Dates are days in your browser's time zone. Events keep the names they had at the time, so they still read correctly after an account or ROM is deleted.
 
 Events are kept for `RETROXIDE_AUDIT_RETENTION_DAYS` days (90 by default). Behind a reverse proxy, set `RETROXIDE_TRUSTED_PROXIES` so the recorded address is the visitor's.
