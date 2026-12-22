@@ -35,6 +35,8 @@ API client tokens are refused by the bulk and DAT endpoints.
 | `GET /rom/{id}/download` | download; `format=chd\|tracks\|iso\|file\|all`, `disc=N` |
 | `POST /rom/{id}/download-link` | a signed link to download with, valid for a minute: `url`, `filename`, `expires_in` |
 | `GET`, `POST /rom/{id}/cover`, `GET /rom/{id}/cover/thumb` | cover |
+| `GET /rom/{id}/cover/option` | the covers the metadata sources have, each with an `id`, its `source`, `region` and an image `url` |
+| `PUT /rom/{id}/cover/option` | make one the cover, named by `option_id` |
 | `GET /rom/{id}/media/{kind}` | `title_screen` or `screenshot` |
 | `POST /rom/{id}/share` | create a share link |
 | `GET`, `POST /share/{token}`, `GET /share/{token}/cover` | preview or redeem one, and its cover |

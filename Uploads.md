@@ -18,6 +18,22 @@ Administrators can follow this on the **Jobs** page. To fetch again, press **Scr
 
 Names and genres come from libretro's databases, kept in `.cache/libretro` in the storage folder and refreshed weekly. They keep working offline.
 
+## Where metadata comes from
+
+None of these sources need an account or a key:
+
+| Source | Gives |
+|---|---|
+| [Hasheous](https://hasheous.org) | finds the game by the file's hash: title, description, publisher, year, a cover, and the game's entries in the databases below |
+| libretro | names, regions and genres, box art of each release, title screens and screenshots |
+| TheGamesDB | front box art, through Hasheous |
+| ScreenScraper | box art for each region (World, USA, Europe, Japan, Brazil), through Hasheous |
+| Wikipedia | the cover on the game's article, and its opening as the description when Hasheous has none |
+
+A cover is taken from the first source that has one, in that order. The other databases are only reached when Hasheous recognises the game, so a file no one has the hash of gets none of them.
+
 ## Covers
 
 Covers are kept at full size, with a small copy for the library grid.
+
+After **Scrape**, if the databases have more than one cover, a window shows them all with their source, region and size. **Use this cover** swaps it; **Close** keeps the one in use. To see them again later, press **Edit** on the ROM's page, then **Choose from databases**. You can still upload your own while editing.
