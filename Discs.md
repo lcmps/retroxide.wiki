@@ -56,6 +56,8 @@ CHDs stored before this check existed are checked in the background when you fet
 
 Retroxide reads the product code, such as `SLUS-20312`, from PlayStation, PlayStation 2, PSP, Saturn and Mega-CD discs. It is shown on the ROM's page and helps to [[identify the disc|Verification-and-Collection]].
 
+Xbox and Xbox 360 discs carry it as the title ID of the program they start (`default.xbe` or `default.xex`). Retroxide writes it the way the DATs do, so title ID `4D530046` becomes `MS-070`. It finds the program in full dumps and in XISOs, the smaller images tools such as extract-xiso rebuild from a disc's game files, whether kept as an ISO or as a CHD.
+
 ## Downloading
 
 The ROM's page lists every format, starting with the one you uploaded:
