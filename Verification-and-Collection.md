@@ -26,7 +26,7 @@ A ROM still named after its file takes the name of the DAT game it matches. If i
 
 If no DAT knows a disc's hashes, its serial is used instead, for PlayStation, PlayStation 2, PSP, Saturn, Mega-CD, Xbox and Xbox 360. The ROM moves to the serial's platform and takes the name libretro's DAT lists for it. Its status stays `unknown`, because the dump itself is still not a known one. With an uploaded DAT that lists no serials, only the platform is set.
 
-An Xbox XISO never matches the DAT, which lists whole discs, so the serial is the only way to name one.
+An Xbox XISO never matches the DAT, which lists whole discs, so the serial is the only way to name one. Its badge reads **XISO, not verifiable** rather than *Unknown dump*.
 
 To rename one yourself, press **Use the DAT name** on its page, or use **Use DAT names** in a [[bulk action|Library]].
 
